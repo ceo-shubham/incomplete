@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZENSTRO Voice Studio — Setup &amp; Launch</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --emerald: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      padding: 24px;
+    }
+    .card {
+      width: min(640px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .head img {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+    }
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-family: Consolas, monospace;
+      color: var(--text);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .dot.ok { background: var(--emerald); }
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 12%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .log-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #334155;
+      height: 180px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <img src="assets/icon.png" alt="ZENSTRO" />
+      <div>
+        <h1>ZENSTRO Voice Studio</h1>
+        <div class="sub">Local Desktop Engine · OmniVoice Auto-Setup</div>
+      </div>
+    </div>
+
+    <div class="pill">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Checking system GPU and OmniVoice runtime...</span>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <div id="actionsRow" class="actions" style="display:none;">
+      <button id="useExistingBtn" class="btn btn-primary" type="button" style="display:none;">Use Existing Local OmniVoice</button>
+      <button id="installBtn" class="btn btn-outline" type="button">Auto-Install Isolated OmniVoice</button>
+    </div>
+
+    <div id="logBox" class="log-box">Initializing local environment...</div>
+  </div>
+
+  <script>
+    const statusText = document.getElementById("statusText");
+    const statusDot = document.getElementById("statusDot");
+    const progressFill = document.getElementById("progressFill");
+    const actionsRow = document.getElementById("actionsRow");
+    const useExistingBtn = document.getElementById("useExistingBtn");
+    const installBtn = document.getElementById("installBtn");
+    const logBox = document.getElementById("logBox");
+
+    function appendLog(msg) {
+      logBox.textContent += (logBox.textContent ? "\n" : "") + msg;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    window.zenstroDesktop.onSetupLog(({ message }) => appendLog(message));
+    window.zenstroDesktop.onSetupProgress(({ text, pct, ok }) => {
+      if (text) statusText.textContent = text;
+      if (typeof pct === "number") progressFill.style.width = `${pct}%`;
+      if (ok) statusDot.classList.add("ok");
+    });
+
+    (async function init() {
+      const info = await window.zenstroDesktop.getSetupState();
+      appendLog(`System data folder: ${info.dataDir}`);
+      appendLog(`Hardware check: ${info.gpuName || "CPU mode"}`);
+
+      if (info.ready) {
+        statusText.textContent = "Starting ZENSTRO Voice Studio...";
+        progressFill.style.width = "85%";
+        return;
+      }
+
+      if (info.existingPython) {
+        actionsRow.style.display = "flex";
+        useExistingBtn.style.display = "inline-block";
+        statusText.textContent = "OmniVoice found on this system — choose launch mode:";
+        useExistingBtn.addEventListener("click", async () => {
+          useExistingBtn.disabled = true;
+          installBtn.disabled = true;
+          await window.zenstroDesktop.useExistingEngine(info.existingPython);
+        });
+        installBtn.addEventListener("click", async () => {
+          useExistingBtn.disabled = true;
+          installBtn.disabled = true;
+          await window.zenstroDesktop.startAutoInstall();
+        });
+      } else {
+        statusText.textContent = "Installing OmniVoice engine onto this laptop...";
+        await window.zenstroDesktop.startAutoInstall();
+      }
+    })();
+  </script>
+</body>
+</html>

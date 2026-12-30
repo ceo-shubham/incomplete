@@ -1,0 +1,22 @@
+# Dedicated Freefall configuration (100% standalone, no external dependencies)
+provider = "ollama:freefall-vl"
+decider = "local"
+stt = "whisper-local:base"
+stt_language = "en"
+ptt_hotkey = "rshift+ralt"
+
+coordinate_space = "norm1000"
+max_edge = 640
+fps = 4.0
+jpeg_quality = 70
+
+max_turns = 10
+max_seconds = 180.0
+max_tokens = 90
+app_response_timeout_s = 0.6
+
+risk_check = "off"
+confirmations = false
+
+data_dir = "C:\\Users\\VICTUS\\.gemini\\antigravity\\scratch\\freefall-original\\data"
+runs_dir = "C:\\Users\\VICTUS\\.gemini\\antigravity\\scratch\\freefall-original\\runs"

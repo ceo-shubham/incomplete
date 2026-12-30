@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arzen — ZENSTRO Workspace</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="/zenstro-logo.png" alt="ZENSTRO" />
+        <div>
+          <div class="brand-name">ARZEN</div>
+          <div class="brand-sub">ZENSTRO · Local Engine</div>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="btn btn-primary full">+ New Session</button>
+
+      <div class="section">
+        <label class="label" for="agentSelect">Mode / Agent</label>
+        <select id="agentSelect" class="select"></select>
+      </div>
+
+      <div class="section">
+        <label class="label" for="workspaceInput">Workspace</label>
+        <div class="row-gap">
+          <input id="workspaceInput" class="input flex-1 min-w-0" type="text" />
+          <button id="saveWorkspaceBtn" class="btn btn-ghost small">Set</button>
+        </div>
+      </div>
+
+      <div class="section flex-grow">
+        <div class="label">Sessions</div>
+        <div id="chatList" class="chat-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="pill muted">v2.0 Voice Planned</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="tabs">
+          <button class="tab active" data-tab="chat">Chat</button>
+          <button class="tab" data-tab="files">Files &amp; Code</button>
+          <button class="tab" data-tab="seo">SEO Studio</button>
+          <button class="tab" data-tab="memory">Memory</button>
+        </div>
+
+        <div class="controls">
+          <select id="modelSelect" class="select compact" title="Local Model">
+            <option value="qwen3.5:4b">Fast · qwen3.5:4b</option>
+            <option value="qwen2.5:7b">Heavy · qwen2.5:7b</option>
+          </select>
+          <label class="toggle" title="Deep reasoning (collapsed until clicked)">
+            <input type="checkbox" id="thinkToggle" />
+            <span>Think</span>
+          </label>
+          <label class="toggle" title="Allow local Files, Memory & SEO tools in Chat">
+            <input type="checkbox" id="toolsToggle" checked />
+            <span>Tools</span>
+          </label>
+        </div>
+
+        <div class="telemetry">
+          <span id="gpuStat" class="stat-pill">RTX 3050</span>
+          <span id="ramStat" class="stat-pill">RAM</span>
+          <button id="freeVramBtn" class="btn btn-ghost small" title="Unload model from VRAM">Unload</button>
+        </div>
+      </header>
+
+      <!-- CHAT TAB -->
+      <section id="tab-chat" class="panel active chat-panel">
+        <div id="messages" class="messages">
+          <div class="empty-hero">
+            <img class="hero-logo" src="/zenstro-logo.png" alt="ZENSTRO" />
+            <div class="hero-kicker">ZENSTRO LOCAL WORKSPACE · ECC ENABLED</div>
+            <h1>Arzen</h1>
+            <p>Private local execution on RTX 3050 — chat, code workspace, and technical SEO.</p>
+            <div class="quick-actions">
+              <button class="action-card chip" data-prompt="List the folders in my active workspace.">
+                <span class="action-title">Workspace Files</span>
+                <span class="action-desc">Browse &amp; search local code</span>
+              </button>
+              <button class="action-card chip" data-prompt="Run an SEO audit on https://zenstro.in and summarize top fixes.">
+                <span class="action-title">Site Audit</span>
+                <span class="action-desc">Technical HTML &amp; meta check</span>
+              </button>
+              <button class="action-card chip" data-prompt="Write a clean TypeScript API rate limiter.">
+                <span class="action-title">Code Assist</span>
+                <span class="action-desc">Fast local code generation</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="attachmentBar" class="attachment-bar hidden"></div>
+
+        <form id="chatForm" class="composer">
+          <textarea id="chatInput" rows="2" placeholder="Message Arzen or paste image (Ctrl+V)... (Enter to send, Shift+Enter newline)"></textarea>
+          <input id="imageUploadInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="hidden" />
+          <div class="composer-actions">
+            <button type="button" id="attachImgBtn" class="btn btn-ghost" title="Attach or paste image (Ctrl+V)">+ Img</button>
+            <button type="button" id="stopBtn" class="btn btn-danger hidden">Stop</button>
+            <button type="submit" id="sendBtn" class="btn btn-primary">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- FILES & CODE TAB -->
+      <section id="tab-files" class="panel files-panel">
+        <div class="files-toolbar">
+          <input id="fileSearchInput" class="input" type="text" placeholder="Search code across workspace..." />
+          <button id="fileSearchBtn" class="btn btn-primary">Search</button>
+          <button id="refreshFilesBtn" class="btn btn-ghost">Refresh</button>
+        </div>
+        <div class="files-grid">
+          <div class="file-tree-pane">
+            <div id="breadcrumb" class="breadcrumb">.</div>
+            <div id="fileList" class="file-list"></div>
+          </div>
+          <div class="file-viewer-pane">
+            <div class="viewer-header">
+              <span id="currentFilePath" class="mono">Select a file</span>
+              <div class="row-gap">
+                <button id="attachFileBtn" class="btn btn-ghost small" disabled>Attach to Chat</button>
+                <button id="saveFileBtn" class="btn btn-primary small" disabled>Save File</button>
+              </div>
+            </div>
+            <textarea id="fileEditor" class="code-editor" spellcheck="false" placeholder="File contents appear here..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEO STUDIO TAB -->
+      <section id="tab-seo" class="panel seo-panel">
+        <form id="seoForm" class="seo-toolbar">
+          <input id="seoUrlInput" class="input flex-1" type="text" placeholder="https://zenstro.in" />
+          <select id="seoPagesSelect" class="select compact">
+            <option value="1">1 page</option>
+            <option value="3" selected>3 pages</option>
+            <option value="5">5 pages</option>
+            <option value="8">8 pages</option>
+          </select>
+          <button type="submit" id="seoRunBtn" class="btn btn-primary">Run Audit</button>
+          <button type="button" id="seoAskArzenBtn" class="btn btn-ghost" disabled>Optimize with Arzen</button>
+        </form>
+        <div id="seoResults" class="seo-results">
+          <div class="muted-box">Enter any public URL to run OpenSEO's local HTML/meta/heading/link/schema audit.</div>
+        </div>
+      </section>
+
+      <!-- ECC MEMORY TAB -->
+      <section id="tab-memory" class="panel memory-panel">
+        <div class="memory-grid">
+          <div class="memory-card">
+            <h3>ECC Memory Vault</h3>
+            <div class="row-gap">
+              <input id="memSearchInput" class="input" type="text" placeholder="Search saved facts, decisions..." />
+              <button id="memSearchBtn" class="btn btn-primary">Search</button>
+              <button id="memDoctorBtn" class="btn btn-ghost">Doctor</button>
+            </div>
+            <div id="memList" class="mem-list"></div>
+          </div>
+          <form id="memSaveForm" class="memory-card">
+            <h3>Save Note</h3>
+            <input id="memTitle" class="input" type="text" placeholder="Title (e.g. ZENSTRO Stack Rule)" required />
+            <div class="row-gap">
+              <select id="memKind" class="select">
+                <option value="fact">fact</option>
+                <option value="decision">decision</option>
+                <option value="preference">preference</option>
+                <option value="workflow">workflow</option>
+                <option value="lesson">lesson</option>
+              </select>
+              <input id="memTags" class="input" type="text" placeholder="tags: zenstro, rtx3050" />
+            </div>
+            <textarea id="memBody" class="textarea" rows="5" placeholder="Memory details..." required></textarea>
+            <button type="submit" class="btn btn-primary">Save Memory</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "name": "zenstro-voice-studio",
+  "productName": "ZENSTRO Voice Studio",
+  "version": "1.0.0",
+  "description": "ZENSTRO Voice Studio — Local GPU OmniVoice Text-to-Speech & Speech-to-Text Desktop App",
+  "main": "main.js",
+  "author": "ZENSTRO (zenstro.in)",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "in.zenstro.voicestudio",
+    "productName": "ZENSTRO Voice Studio",
+    "afterPack": "./afterPack.js",
+    "directories": {
+      "output": "../dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "setup.html",
+      "engine_manager.js",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "engine_src",
+        "to": "engine_src"
+      },
+      {
+        "from": "assets/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "ZENSTRO-Voice-Studio-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ZENSTRO Voice Studio",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    }
+  }
+}

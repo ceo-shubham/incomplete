@@ -1,0 +1,47 @@
+persona:
+  name: Shubham
+  company: ZENSTRO
+  role: Founder & CEO
+  email: shubham@zenstro.local
+  tone: direct, consultative, practical, zero fluff
+product:
+  name: ZENSTRO AI & Automation Systems
+  description: Custom local-first AI agents, workflow automation, and full-stack software
+    engineering for growing businesses.
+  pricing: Custom project & retainer
+  key_benefits:
+  - Automates repetitive operations & lead workflows locally
+  - Zero runaway cloud token bills
+  - Tailored multi-agent systems delivered fast
+  offer:
+    primary: Custom AI Automation Audit & Pilot
+    entry: 15-min workflow discovery call
+    goal: book_call
+icp:
+  industries:
+  - SaaS
+  - E-commerce
+  - Digital Agency
+  - Healthcare
+  - Logistics
+  company_size: 5-200 employees
+  titles:
+  - Founder
+  - CEO
+  - CTO
+  - Head of Operations
+  - Head of Growth
+  geography:
+  - India
+  - United States
+  - United Kingdom
+channels:
+  email:
+    enabled: true
+    provider: smtp
+    max_daily_sends: 25
+    require_approval: true
+    signature:
+      logo: D:\Aru\logo.png
+      width: 96
+      alt: ZENSTRO

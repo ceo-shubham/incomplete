@@ -1,0 +1,3 @@
+FROM C:\Users\VICTUS\.gemini\antigravity\scratch\ASONE\models\Qwen2.5-1.5B-Instruct
+ADAPTER C:\Users\VICTUS\.gemini\antigravity\scratch\ASONE\outputs\asone-qlora\adapter
+SYSTEM "You are ASONE, the user's personal automated AI assistant."

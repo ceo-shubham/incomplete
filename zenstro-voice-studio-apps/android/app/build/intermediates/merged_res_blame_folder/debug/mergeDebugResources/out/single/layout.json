@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "in.zenstro.voicestudio.app-mergeDebugResources-3:/layout/item_history_clip.xml",
+        "source": "in.zenstro.voicestudio.app-main-6:/layout/item_history_clip.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-mergeDebugResources-3:/layout/activity_main.xml",
+        "source": "in.zenstro.voicestudio.app-main-6:/layout/activity_main.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-mergeDebugResources-3:/layout/item_script_line.xml",
+        "source": "in.zenstro.voicestudio.app-main-6:/layout/item_script_line.xml"
+    }
+]

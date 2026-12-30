@@ -1,0 +1,34 @@
+[
+  {
+    "timestamp": "2026-11-29 18:45:27",
+    "call_id": 4,
+    "phone": "+917034079676",
+    "interest_level": "not_interested",
+    "summary": "Caller interrupted Zenstro's pitch with an expletive, showing disinterest or dissatisfaction.",
+    "raw_text": "This fucking"
+  },
+  {
+    "timestamp": "2026-11-30 15:30:33",
+    "call_id": 5,
+    "phone": "+917034079676",
+    "interest_level": "low",
+    "summary": "The caller dismisses Zenstro's pitch and indicates they are unavailable.",
+    "raw_text": "See you. Our list comments. What's written? Nothing works. We are found."
+  },
+  {
+    "timestamp": "2026-11-30 21:39:54",
+    "call_id": 6,
+    "phone": "+919068007729",
+    "interest_level": "high",
+    "summary": "The caller is interested in Zenstro's pitch and wants to know about the power and opportunities for connecting with Chinese and other lifestyle options.",
+    "raw_text": "Ladies, how much power you have for Chinese and other lifestyle opportunities for access? All I do is connect with you."
+  },
+  {
+    "timestamp": "2026-11-30 21:45:42",
+    "call_id": 7,
+    "phone": "+919068007729",
+    "interest_level": "not_interested",
+    "summary": "The caller is expressing a strong negative reaction to the pitch.",
+    "raw_text": "Stop deathly, I'm dead."
+  }
+]

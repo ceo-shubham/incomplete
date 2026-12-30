@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>ZENSTRO Voice Studio — OmniVoice GPU Text-to-Speech</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/assets/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <div class="brand">
+        <img src="/static/assets/zenstro-logo.png" alt="ZENSTRO" width="60" height="36" />
+        <div class="brand-meta">
+          <div class="brand-title-row">
+            <span class="brand-name">ZENSTRO</span>
+            <span class="brand-divider">/</span>
+            <span class="brand-product">Voice Studio</span>
+          </div>
+          <span class="brand-sub">zenstro.in · Local GPU OmniVoice</span>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Workspace sections">
+        <button id="navStudioBtn" class="header-tab is-active" type="button">Studio</button>
+        <button id="navHistoryBtn" class="header-tab" type="button">
+          <span>History</span>
+          <span id="historyCountBadge" class="nav-count">0</span>
+        </button>
+        <button id="navSettingsBtn" class="header-icon-btn" type="button" aria-label="Voice and Engine Settings" title="Voice &amp; Engine Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <div id="gpuBadge" class="gpu-badge is-loading" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="gpuStatusText">Initializing OmniVoice GPU...</span>
+          <span id="vramChip" class="vram-chip">VRAM --</span>
+        </div>
+        <label class="btn btn-solid btn-sm" for="fileUploadInput">Upload Text</label>
+        <input id="fileUploadInput" type="file" accept=".txt,.md,.markdown,.docx,.srt,.vtt,.csv,.json,.log" hidden />
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <!-- ==================== SECTION 1: STUDIO ==================== -->
+    <div id="studioView" class="wrap workspace-grid">
+      <!-- LEFT COLUMN: Large Text Paste/Type/Dictate Area + Line Selection -->
+      <section class="panel" aria-label="Script Workbench">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h1 class="panel-title">Write, Paste &amp; Listen Live</h1>
+            <div id="docMeta" class="panel-subtitle">Draft Script · 0 lines · 0 chars</div>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="Workspace view">
+            <button id="viewSplitBtn" class="seg-btn is-active" type="button" role="tab" aria-selected="true">Split View</button>
+            <button id="viewEditorBtn" class="seg-btn" type="button" role="tab" aria-selected="false">Text Area</button>
+            <button id="viewLinesBtn" class="seg-btn" type="button" role="tab" aria-selected="false">Lines Only</button>
+          </div>
+        </div>
+
+        <div id="uploadDropZone" class="upload-strip">
+          <div class="upload-left">
+            <label class="btn btn-outline btn-sm" for="fileUploadInput">Choose File</label>
+            <label class="btn btn-outline btn-sm" for="audioToTextInput" title="Upload an audio file to transcribe into script lines">Audio → Text</label>
+            <input id="audioToTextInput" type="file" accept=".wav,.mp3,.m4a,.ogg,.flac,.webm" hidden />
+            <button id="toggleSttBtn" class="btn btn-outline btn-sm" type="button">🎙 Live Voice → Text</button>
+            <button id="loadSampleBtn" class="btn btn-subtle btn-sm" type="button">Sample</button>
+            <button id="clearScriptBtn" class="btn btn-subtle btn-sm" type="button">Clear</button>
+          </div>
+          <span class="upload-formats">Drop .txt, .md, .docx, .srt, .vtt</span>
+        </div>
+
+        <div id="sttDrawer" class="stt-drawer" aria-label="Live Speech to Text">
+          <div class="stt-top">
+            <div class="action-group">
+              <button id="sttMicBtn" class="btn btn-primary btn-sm" type="button">🎙 Start Live Mic</button>
+              <button id="sttFlushBtn" class="btn btn-outline btn-sm" type="button" disabled>Transcribe Now</button>
+            </div>
+            <div class="stt-meter-wrap" title="Microphone input level">
+              <span id="sttStatusText" class="stt-status">Mic idle · Ready for live dictation</span>
+              <div class="stt-meter-track">
+                <div id="sttMeterFill" class="stt-meter-fill"></div>
+              </div>
+            </div>
+            <button id="sttOpenSettingsBtn" class="icon-btn" type="button" aria-label="Speech-to-Text Settings" title="Speech-to-Text options">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Large Always-Visible Textarea -->
+        <div id="editorWrap" class="editor-wrap is-visible is-split">
+          <div class="editor-tools">
+            <div class="action-group">
+              <span class="editor-label">Text Paste &amp; Live Dictation Box</span>
+              <span id="liveDictatePill" class="line-pill" style="display:none;">● Dictating Live</span>
+            </div>
+            <div class="action-group">
+              <button id="quickDictateBtn" class="btn btn-outline btn-sm" type="button">🎙 Speak Here</button>
+              <button class="btn btn-subtle btn-sm tag-insert-btn" data-tag="[laughter]" type="button">+ [laughter]</button>
+              <button class="btn btn-subtle btn-sm tag-insert-btn" data-tag="[sigh]" type="button">+ [sigh]</button>
+            </div>
+          </div>
+          <textarea
+            id="rawTextArea"
+            class="script-textarea"
+            placeholder="Paste or type your script here (English, Hindi, Hinglish...), or click '🎙 Speak Here' to dictate live into this area in real time. Highlight any text to pop up Speak Text."
+          ></textarea>
+        </div>
+
+        <div class="action-toolbar">
+          <div class="action-group">
+            <button id="playSelectedBtn" class="btn btn-primary btn-sm" type="button" disabled>
+              ▶ Play Selected
+            </button>
+            <button id="playAllBtn" class="btn btn-solid btn-sm" type="button">
+              ▶ Play Full Script
+            </button>
+            <button id="pauseResumeBtn" class="btn btn-outline btn-sm" type="button" disabled>
+              Pause
+            </button>
+            <button id="stopBtn" class="btn btn-danger-outline btn-sm" type="button" disabled>
+              ■ Stop
+            </button>
+          </div>
+
+          <div class="action-group">
+            <button id="selectAllBtn" class="btn btn-subtle btn-sm" type="button">Select All</button>
+            <button id="clearSelBtn" class="btn btn-subtle btn-sm" type="button">Clear Sel</button>
+            <div class="range-picker" title="Select a range of line numbers">
+              <span>Lines</span>
+              <input id="rangeStart" class="range-input" type="number" min="1" placeholder="1" aria-label="From line" />
+              <span>–</span>
+              <input id="rangeEnd" class="range-input" type="number" min="1" placeholder="5" aria-label="To line" />
+              <button id="applyRangeBtn" class="btn btn-outline btn-sm" type="button">Select</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="selectionCallout" class="selection-callout">
+          <div id="selectionSnippet" class="selection-snippet"></div>
+          <div class="action-group">
+            <button id="playHighlightBtn" class="btn btn-primary btn-sm" type="button">
+              ▶ Play Highlighted Text
+            </button>
+            <button id="clearHighlightBtn" class="btn btn-subtle btn-sm" type="button">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- Line-by-line interactive workbench -->
+        <div id="linesContainer" class="lines-container" role="list"></div>
+
+        <div class="panel-footer-hint">
+          <span>Click ▶ on any line · Shift+Click for range · Select any text in box or lines for Speak popup</span>
+          <span id="cacheStatusHint">Cache: 0 clips</span>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Focused Live Player + Minimal Save Card -->
+      <aside class="right-stack">
+        <section class="panel" aria-label="Live Audio Transport">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">Live Playback</h2>
+              <div id="transportSub" class="panel-subtitle">Look-ahead GPU audio streaming</div>
+            </div>
+            <span id="prefetchState" class="line-pill">Idle</span>
+          </div>
+
+          <div class="card-body">
+            <div class="transport-now">
+              <div class="transport-meta">
+                <span id="nowPlayingLabel">No active line</span>
+                <span id="synthStatsLabel">--</span>
+              </div>
+              <div id="nowPlayingText" class="transport-caption">Type, paste, or select any words to listen live.</div>
+            </div>
+
+            <div class="scrubber-row">
+              <input id="audioScrubber" class="scrubber" type="range" min="0" max="100" value="0" step="0.1" disabled />
+              <div class="time-row">
+                <span id="timeCurrent">00:00</span>
+                <span id="timeTotal">00:00</span>
+              </div>
+            </div>
+
+            <div class="transport-controls">
+              <div class="action-group">
+                <button id="prevQueueBtn" class="btn btn-outline btn-sm" type="button" disabled>Prev</button>
+                <button id="transportToggleBtn" class="btn btn-solid btn-sm" type="button" disabled>Play</button>
+                <button id="nextQueueBtn" class="btn btn-outline btn-sm" type="button" disabled>Next</button>
+              </div>
+              <button id="downloadCurrentClipBtn" class="btn btn-outline btn-sm" type="button" disabled>
+                Download Clip
+              </button>
+            </div>
+
+            <div class="studio-quick-bar">
+              <div class="quick-speed-row">
+                <span class="quick-label">Speed (<strong id="quickSpeedVal">0.85</strong>x)</span>
+                <div class="speed-pills">
+                  <button class="speed-pill" type="button" data-speed="0.75">0.75x</button>
+                  <button class="speed-pill is-active" type="button" data-speed="0.85">0.85x</button>
+                  <button class="speed-pill" type="button" data-speed="1.0">1.00x</button>
+                </div>
+              </div>
+              <input id="quickSpeedRange" class="scrubber" type="range" min="0.50" max="1.35" step="0.05" value="0.85" aria-label="Quick speaking speed" />
+              <div class="active-voice-row">
+                <span id="activeVoiceSummary" class="panel-subtitle">Voice: Auto Design · Auto · 0.85x</span>
+                <button id="openVoiceSettingsBtn" class="icon-btn" type="button" aria-label="Open Voice Settings" title="Open Voice &amp; Engine Settings">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Minimal Save / Export Trigger (Exports live in History area) -->
+        <section class="panel" aria-label="Save Full Audio">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">Save Full Audio</h2>
+              <div class="panel-subtitle">Saved files appear in History</div>
+            </div>
+            <button id="openHistoryQuickBtn" class="btn btn-subtle btn-sm" type="button">History →</button>
+          </div>
+
+          <div class="card-body">
+            <input id="exportTitleInput" class="input" type="text" value="Zenstro Script Narration" aria-label="Export title" placeholder="Export title..." />
+
+            <div class="action-group">
+              <button id="convertFullBtn" class="btn btn-solid" style="flex:1;" type="button">
+                Convert &amp; Save Full
+              </button>
+              <button id="convertSelectedBtn" class="btn btn-outline" type="button" disabled>
+                Save Selected
+              </button>
+            </div>
+
+            <div id="jobProgressBox" class="job-progress-box">
+              <div class="transport-meta" style="margin:0;">
+                <span id="jobProgressText">Preparing GPU batch...</span>
+                <button id="cancelJobBtn" class="btn btn-danger-outline btn-sm" type="button">Cancel</button>
+              </div>
+              <div class="progress-track">
+                <div id="jobProgressFill" class="progress-fill"></div>
+              </div>
+              <div id="jobCurrentLine" class="panel-subtitle"></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ==================== SECTION 2: DEDICATED HISTORY ==================== -->
+    <section id="historyView" class="wrap settings-view" aria-label="Playback and Export History" style="display:none;">
+      <div class="settings-top-bar">
+        <div class="panel-title-group">
+          <h1 class="settings-heading">Playback &amp; Export History</h1>
+          <div class="panel-subtitle">Replay recent live spoken clips, reload text into Studio, or download full-script audio files.</div>
+        </div>
+        <div class="action-group">
+          <button id="clearClipHistoryBtn" class="btn btn-outline btn-sm" type="button">Clear Live History</button>
+          <button id="historyBackBtn" class="btn btn-solid btn-sm" type="button">← Back to Studio</button>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">Recent Live Spoken Clips</h2>
+              <div class="panel-subtitle">Every line or highlighted text spoken live</div>
+            </div>
+            <span id="clipHistoryCount" class="line-pill">0 items</span>
+          </div>
+          <div class="card-body">
+            <div id="clipHistoryList" class="history-list">
+              <div class="panel-subtitle">No live clips spoken yet. Highlight text or play any line in Studio.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">Saved Full-Script Exports</h2>
+              <div class="panel-subtitle">Complete WAV &amp; MP3 files generated on GPU</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="exportsList" class="history-list">
+              <div class="panel-subtitle">No full-script exports generated yet.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: DEDICATED SETTINGS (ICON-TRIGGERED) ==================== -->
+    <section id="settingsView" class="wrap settings-view" aria-label="Voice and Engine Configuration" style="display:none;">
+      <div class="settings-top-bar">
+        <div class="panel-title-group">
+          <h1 class="settings-heading">Voice, Pace &amp; Engine Configuration</h1>
+          <div class="panel-subtitle">Configure OmniVoice voice design, cloning, speaking speed, STT, and GPU options. Saved automatically.</div>
+        </div>
+        <div class="action-group">
+          <button id="testVoiceBtn" class="btn btn-primary btn-sm" type="button">▶ Test Current Voice</button>
+          <button id="backToStudioBtn" class="btn btn-solid btn-sm" type="button">← Back to Studio</button>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">Speaking Pace &amp; Languages</h2>
+              <div class="panel-subtitle">Control narration speed, pause gaps, and language selection</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <label for="speedRange">Speaking Speed (<span id="speedVal">0.85</span>x — lower is calmer &amp; clearer)</label>
+              <input id="speedRange" class="scrubber" type="range" min="0.50" max="1.40" step="0.05" value="0.85" />
+              <div class="preset-row" style="margin-top:6px;">
+                <button class="speed-pill" type="button" data-speed="0.70">0.70x Slow &amp; Calm</button>
+                <button class="speed-pill is-active" type="button" data-speed="0.85">0.85x Natural (Default)</button>
+                <button class="speed-pill" type="button" data-speed="0.95">0.95x Standard</button>
+                <button class="speed-pill" type="button" data-speed="1.10">1.10x Brisk</button>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="languageSelect">TTS Target Language</label>
+                <select id="languageSelect" class="select">
+                  <option value="Auto">Auto (Detect)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sttLangSelect">Speech-to-Text Language</label>
+                <select id="sttLangSelect" class="select">
+                  <option value="Auto">Auto (Hindi / English / Any)</option>
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Bengali">Bengali</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Spanish">Spanish</option>
+                  <option value="French">French</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gapSelect">Pause Between Exported Lines</label>
+                <select id="gapSelect" class="select">
+                  <option value="200">200 ms (Tight)</option>
+                  <option value="350" selected>350 ms (Natural)</option>
+                  <option value="500">500 ms (Calm)</option>
+                  <option value="750">750 ms (Slow)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exportFormatSelect">Default Export Format</label>
+                <select id="exportFormatSelect" class="select">
+                  <option value="wav">WAV (24 kHz Lossless)</option>
+                  <option value="mp3">MP3 (192 kbps)</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="inline-toggle">
+              <input id="sttAutoSpeakToggle" type="checkbox" />
+              <span>Auto-speak each newly dictated Speech-to-Text line</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">Voice Design &amp; Mode</h2>
+              <div class="panel-subtitle">Switch between designed synthetic voices and cloned voices</div>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Voice mode">
+              <button id="modeDesignBtn" class="seg-btn is-active" type="button">Voice Design</button>
+              <button id="modeCloneBtn" class="seg-btn" type="button">Voice Clone</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div id="designSection" class="card-body" style="padding:0;">
+              <div class="preset-row" aria-label="Quick voice presets">
+                <button class="preset-btn" type="button" data-preset="default">Auto Voice</button>
+                <button class="preset-btn" type="button" data-preset="studio_male">Studio Male</button>
+                <button class="preset-btn" type="button" data-preset="warm_female">Warm Female</button>
+                <button class="preset-btn" type="button" data-preset="indian_male">Indian Male</button>
+                <button class="preset-btn" type="button" data-preset="indian_female">Indian Female</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="genderSelect">Gender</label>
+                  <select id="genderSelect" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="ageSelect">Age</label>
+                  <select id="ageSelect" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="pitchSelect">Pitch</label>
+                  <select id="pitchSelect" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="styleSelect">Style</label>
+                  <select id="styleSelect" class="select"></select>
+                </div>
+                <div class="field full">
+                  <label for="accentSelect">English Accent (for English speech)</label>
+                  <select id="accentSelect" class="select"></select>
+                </div>
+              </div>
+
+              <div id="instructPreview" class="instruct-preview">instruct: auto (model default)</div>
+            </div>
+
+            <div id="cloneSection" class="card-body" style="padding:0; display:none;">
+              <div class="field">
+                <label for="savedVoiceSelect">Active Cloned Voice</label>
+                <div class="clone-row">
+                  <select id="savedVoiceSelect" class="select">
+                    <option value="">No cloned voice saved yet</option>
+                  </select>
+                  <button id="deleteVoiceBtn" class="btn btn-danger-outline btn-sm" type="button" disabled>Delete</button>
+                </div>
+              </div>
+
+              <div class="clone-box">
+                <div class="field">
+                  <label for="cloneNameInput">Upload New Reference Voice (3–10s audio recommended)</label>
+                  <input id="cloneNameInput" class="input" type="text" placeholder="Voice name (e.g. Founder Studio Mic)" />
+                </div>
+                <div class="field">
+                  <label for="cloneFileInput">Reference Audio (.wav, .mp3, .m4a, .flac)</label>
+                  <input id="cloneFileInput" class="input" type="file" accept=".wav,.mp3,.m4a,.ogg,.flac,.webm" />
+                </div>
+                <div class="field">
+                  <label for="cloneRefTextInput">Reference Transcript (optional)</label>
+                  <input id="cloneRefTextInput" class="input" type="text" placeholder="Leave blank to auto-transcribe with Whisper" />
+                </div>
+                <div class="clone-row" style="justify-content:space-between;">
+                  <label class="inline-toggle">
+                    <input id="autoTranscribeToggle" type="checkbox" checked />
+                    <span>Auto-transcribe if blank</span>
+                  </label>
+                  <button id="uploadCloneBtn" class="btn btn-primary btn-sm" type="button">Save &amp; Encode Voice</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel settings-span-2">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h2 class="panel-title">GPU Quality &amp; Text Processing</h2>
+              <div class="panel-subtitle">Fine-tune diffusion steps, guidance scale, denoising, and paragraph segmentation</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="settings-3col">
+              <div class="field">
+                <label for="stepsSelect">Diffusion Steps</label>
+                <select id="stepsSelect" class="select">
+                  <option value="12">12 · Ultra-Fast Live</option>
+                  <option value="16" selected>16 · Balanced Live</option>
+                  <option value="24">24 · High Quality</option>
+                  <option value="32">32 · Studio Quality</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfgInput">Guidance Scale (CFG)</label>
+                <input id="cfgInput" class="input" type="number" min="0" max="4" step="0.1" value="2.0" />
+              </div>
+              <div class="field" style="justify-content:center; gap:10px;">
+                <label class="inline-toggle">
+                  <input id="splitSentencesToggle" type="checkbox" />
+                  <span>Split paragraphs by sentence</span>
+                </label>
+                <label class="inline-toggle">
+                  <input id="normalizeToggle" type="checkbox" />
+                  <span>Normalize numbers &amp; dates</span>
+                </label>
+                <label class="inline-toggle">
+                  <input id="denoiseToggle" type="checkbox" checked />
+                  <span>Denoise generated audio</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-inner">
+      <span>ZENSTRO Voice Studio · Referenced from zenstro.in</span>
+      <span>Powered by k2-fsa/OmniVoice on local NVIDIA CUDA GPU</span>
+    </div>
+  </footer>
+
+  <div id="selectionPopover" class="selection-popover" role="dialog" aria-label="Speak selected text">
+    <span id="popoverMeta" class="popover-meta">Selected · 0 chars</span>
+    <button id="popoverSpeakBtn" class="btn btn-primary btn-sm" type="button">▶ Speak Text</button>
+    <button id="popoverAddLineBtn" class="btn btn-outline btn-sm" type="button" title="Add highlighted text as a line">+ Line</button>
+    <button id="popoverCloseBtn" class="icon-btn" type="button" aria-label="Close selection popup">✕</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

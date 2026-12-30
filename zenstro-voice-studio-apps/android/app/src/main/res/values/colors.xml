@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zenstro_bg">#F8FAFC</color>
+    <color name="zenstro_surface">#FFFFFF</color>
+    <color name="zenstro_raised">#F1F5F9</color>
+    <color name="zenstro_border">#E2E8F0</color>
+    <color name="zenstro_border_strong">#CBD5E1</color>
+    <color name="zenstro_primary">#1D4ED8</color>
+    <color name="zenstro_primary_tint">#EFF6FF</color>
+    <color name="zenstro_dark">#0F172A</color>
+    <color name="zenstro_secondary">#475569</color>
+    <color name="zenstro_muted">#64748B</color>
+    <color name="zenstro_emerald">#059669</color>
+    <color name="zenstro_danger">#DC2626</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>

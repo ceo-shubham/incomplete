@@ -1,0 +1,13 @@
+============================================================
+FULL CALL CONVERSATION LOG
+Call ID: 5 | Phone: +917034079676 | Date: 2026-11-30 15:30:45.604609
+============================================================
+
+[AI (Zenstro)]:
+"Hi Prospect! Calling from Zenstro. We build custom websites, web apps, and AI automations in rapid 7-day sprints. Do you have any tech projects coming up, or would you prefer a quick 10-minute Google Meet or WhatsApp details?"
+
+[USER (Client)]:
+"See you. Our list comments. What's written? Nothing works. We are found."
+
+============================================================
+END OF CALL

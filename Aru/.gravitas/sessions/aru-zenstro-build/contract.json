@@ -1,0 +1,50 @@
+{
+  "mode": "implement",
+  "objective": "Build ARU local desktop Jarvis and ZENSTRO company management & automation system with 10 specialized master agents, VoiceStudio, Agent-Reach, Sellbird, Ollama, and PySide6 desktop UI (zero cloud APIs).",
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "Local SQLite database, ZENSTRO CRM/ERP/Ops/Finance, and offline RAG memory work with zero cloud APIs"
+    },
+    {
+      "id": "AC-2",
+      "statement": "10 specialized master agents and orchestrator execute real domain tools and delegate cleanly"
+    },
+    {
+      "id": "AC-3",
+      "statement": "Local bridges for Ollama, VoiceStudio (+offline TTS/STT fallback), Agent-Reach, Sellbird, OS, and Browser RPA work"
+    },
+    {
+      "id": "AC-4",
+      "statement": "Native PySide6 desktop app with ZENSTRO logo.png, tray, voice/chat, agent room, company ERP, Sellbird CRM, and automation scheduler renders and boots cleanly"
+    },
+    {
+      "id": "AC-5",
+      "statement": "All automated unit/integration tests and offscreen GUI smoke tests pass after final edit"
+    }
+  ],
+  "allowed_write_scope": [
+    "d:/Aru/**"
+  ],
+  "risk": "medium",
+  "budget": "deep",
+  "validators": [
+    {
+      "id": "pytest",
+      "command": [
+        "d:\\Aru\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "criteria": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5"
+      ]
+    }
+  ],
+  "session_key": "aru-zenstro-build"
+}

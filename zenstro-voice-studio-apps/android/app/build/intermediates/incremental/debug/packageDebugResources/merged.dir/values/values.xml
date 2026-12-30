@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="zenstro_bg">#F8FAFC</color>
+    <color name="zenstro_border">#E2E8F0</color>
+    <color name="zenstro_border_strong">#CBD5E1</color>
+    <color name="zenstro_danger">#DC2626</color>
+    <color name="zenstro_dark">#0F172A</color>
+    <color name="zenstro_emerald">#059669</color>
+    <color name="zenstro_muted">#64748B</color>
+    <color name="zenstro_primary">#1D4ED8</color>
+    <color name="zenstro_primary_tint">#EFF6FF</color>
+    <color name="zenstro_raised">#F1F5F9</color>
+    <color name="zenstro_secondary">#475569</color>
+    <color name="zenstro_surface">#FFFFFF</color>
+    <string name="app_name">ZENSTRO Voice Studio</string>
+    <style name="Theme.ZenstroVoiceStudio" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/zenstro_primary</item>
+        <item name="colorOnPrimary">@color/zenstro_surface</item>
+        <item name="colorSurface">@color/zenstro_surface</item>
+        <item name="android:windowBackground">@color/zenstro_bg</item>
+        <item name="android:statusBarColor">@color/zenstro_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:forceDarkAllowed" ns1:targetApi="q">false</item>
+    </style>
+</resources>

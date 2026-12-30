@@ -1,0 +1,21 @@
+
+=================================================================
+⏰ TIME: 2026-11-30 15:30:33 | 📞 PHONE: +917034079676
+🎯 INTEREST: LOW
+💡 MAIN POINT / SUMMARY: The caller dismisses Zenstro's pitch and indicates they are unavailable.
+🗣️ EXACT WORD-TO-WORD REPLY: "See you. Our list comments. What's written? Nothing works. We are found."
+=================================================================
+
+=================================================================
+⏰ TIME: 2026-11-30 21:39:54 | 📞 PHONE: +919068007729
+🎯 INTEREST: HIGH
+💡 MAIN POINT / SUMMARY: The caller is interested in Zenstro's pitch and wants to know about the power and opportunities for connecting with Chinese and other lifestyle options.
+🗣️ EXACT WORD-TO-WORD REPLY: "Ladies, how much power you have for Chinese and other lifestyle opportunities for access? All I do is connect with you."
+=================================================================
+
+=================================================================
+⏰ TIME: 2026-11-30 21:45:42 | 📞 PHONE: +919068007729
+🎯 INTEREST: NOT_INTERESTED
+💡 MAIN POINT / SUMMARY: The caller is expressing a strong negative reaction to the pitch.
+🗣️ EXACT WORD-TO-WORD REPLY: "Stop deathly, I'm dead."
+=================================================================

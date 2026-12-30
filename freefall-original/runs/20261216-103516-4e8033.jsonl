@@ -1,0 +1,67 @@
+{"t": 0.0, "type": "session", "version": "0.1.0", "live": true, "provider": "ollama:freefall-vision", "decider": "local", "config": {"provider": "ollama:freefall-vision", "decider": "local", "dry_run": false, "max_edge": 640, "fps": 4.0, "jpeg_quality": 70, "change_threshold": 1.5, "heartbeat_s": 2.0, "ring_size": 8, "display": 0, "exclude_bundle_ids": [], "max_turns": 10, "max_seconds": 180.0, "max_tokens": 250, "frames_per_turn": 1, "app_response_timeout_s": 0.6, "coordinate_space": "norm1000", "risk_threshold": 0.6, "risk_timeout_s": 2.5, "risk_check": "off", "confirmations": false, "pointer": "", "dexter_url": "", "pointer_max_seconds": 20.0, "pointer_max_presses": 2, "pointer_guard_box": "", "dexter_allow_cleartext": false, "stt": "whisper-local:base", "stt_language": "en", "partial_every_s": 1.0, "live_provider": "gemini-live:gemini-4-live", "grounder": "gemini-computer-use:gemini-3.5-flash-lite", "live_silence_ms": 300, "codex_bin": "", "codex_effort": "low", "ollama": {}, "runs_dir": "C:\\Users\\VICTUS\\.gemini\\antigravity\\scratch\\freefall-original\\runs", "log_sessions": false, "data_dir": "C:\\Users\\VICTUS\\.gemini\\antigravity\\scratch\\freefall-original\\data"}}
+{"t": 10.656, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 14.219, "type": "turn", "turn": 1, "frame_seq": 9, "frame_t": 12.89100000000326, "request_t": 14.21899999998277, "context": "Task: Search for you to . . . .\nUser said (latest last): Search for you to . . . .\nTasks:\n#1 [active] Open Google Chrome.\nScreenshot: 640x360 px of display 1 (1920x1080 px), captured at t=12.89s; write every X Y on the 0-1000 grid\nCursor at: 377 797\nHeld modifiers: none\nConfirmed commands: none\nFeedback: The user interrupted; re-check the screen before acting.\nTurn 1 of 10. Reply with command lines only.", "elements": 0}
+{"t": 14.531, "type": "decision", "backend": "local", "ms": 0.1, "answers": [{"name": "needs_replan", "kind": "predicate", "probability": 0.1, "latency_ms": 0.007099995855242014, "backend": "local"}]}
+{"t": 16.734, "type": "turn_done", "turn": 1, "commands": 3, "text": "press win\ntype \"Google Chrome\"\npress enter", "prose": [], "ttft_ms": 2187.000000005355, "input_tokens": 1139, "output_tokens": 12}
+{"t": 16.922, "type": "turn", "turn": 2, "frame_seq": 12, "frame_t": 16.796999999991385, "request_t": 16.905999999988126, "context": "Task: Search for you to . . . .\nUser said (latest last): Search for you to . . . .\nTasks:\n#1 [active] Open Google Chrome.\nScreenshot: 640x360 px of display 1 (1920x1080 px), captured at t=16.80s; write every X Y on the 0-1000 grid\nCursor at: 377 797\nHeld modifiers: none\nConfirmed commands: press win (ok); type \"Google Chrome\" (ok); press enter (ok)\nTurn 2 of 10. Reply with command lines only.", "elements": 0}
+{"t": 16.922, "type": "decision", "backend": "local", "ms": 13.2, "answers": [{"name": "step_done", "kind": "predicate", "probability": 0.5, "latency_ms": 0.01479999627918005, "backend": "local"}]}
+{"t": 18.531, "type": "turn_done", "turn": 2, "commands": 3, "text": "press win\ntype \"Google Chrome\"\npress enter", "prose": [], "ttft_ms": 1296.9999999913853, "input_tokens": 1142, "output_tokens": 12}
+{"t": 18.703, "type": "turn", "turn": 3, "frame_seq": 15, "frame_t": 18.578000000008615, "request_t": 18.703000000008615, "context": "Task: Search for you to . . . .\nUser said (latest last): Search for you to . . . .\nTasks:\n#1 [active] Open Google Chrome.\nScreenshot: 640x360 px of display 1 (1920x1080 px), captured at t=18.58s; write every X Y on the 0-1000 grid\nCursor at: 377 797\nHeld modifiers: none\nConfirmed commands: press win (ok); type \"Google Chrome\" (ok); press enter (ok); press win (ok); type \"Google Chrome\" (ok); press enter (ok)\nTurn 3 of 10. Reply with command lines only.", "elements": 0}
+{"t": 18.703, "type": "decision", "backend": "local", "ms": 9.1, "answers": [{"name": "step_done", "kind": "predicate", "probability": 0.5, "latency_ms": 0.01479999627918005, "backend": "local"}]}
+{"t": 20.797, "type": "turn_done", "turn": 3, "commands": 6, "text": "press win\ntype \"Google Chrome\"\npress enter\npress win\ntype \"you to . . .\"\npress enter", "prose": [], "ttft_ms": 1359.9999999860302, "input_tokens": 1160, "output_tokens": 26}
+{"t": 21.047, "type": "turn", "turn": 4, "frame_seq": 20, "frame_t": 20.921999999991385, "request_t": 21.046999999991385, "context": "Task: Search for you to . . . .\nUser said (latest last): Search for you to . . . .\nTasks:\n#1 [active] Open Google Chrome.\nScreenshot: 640x360 px of display 1 (1920x1080 px), captured at t=20.92s; write every X Y on the 0-1000 grid\nCursor at: 377 797\nHeld modifiers: none\nConfirmed commands: press win (ok); type \"Google Chrome\" (ok); press enter (ok); press win (ok); type \"Google Chrome\" (ok); press enter (ok); press win (ok); type \"Google Chrome\" (ok); press enter (ok); press win (ok); type \"you to . . .\" (ok); press enter (ok)\nTurn 4 of 10. Reply with command lines only.", "elements": 0}
+{"t": 21.063, "type": "decision", "backend": "local", "ms": 14.3, "answers": [{"name": "step_done", "kind": "predicate", "probability": 0.5, "latency_ms": 0.011900003300979733, "backend": "local"}]}
+{"t": 22.359, "type": "decision", "backend": "local", "ms": 0.1, "answers": [{"name": "needs_replan", "kind": "predicate", "probability": 0.1, "latency_ms": 0.0035999983083456755, "backend": "local"}]}
+{"t": 23.297, "type": "turn_done", "turn": 4, "commands": 6, "text": "press win\ntype \"Google Chrome\"\npress enter\npress win\ntype \"you to . . .\"\npress enter", "prose": [], "ttft_ms": 1421.9999999913853, "input_tokens": 1198, "output_tokens": 26}
+{"t": 23.672, "type": "turn", "turn": 5, "frame_seq": 26, "frame_t": 23.51600000000326, "request_t": 23.671999999991385, "context": "Task: Search for you to . . . .\nUser said (latest last): Search for you to . . . .\nTasks:\n#1 [active] Open Google Chrome.\nScreenshot: 640x360 px of display 1 (1920x1080 px), captured at t=23.52s; write every X Y on the 0-1000 grid\nCursor at: 380 794\nHeld modifiers: none\nConfirmed commands: press win (ok); type \"Google Chrome\" (ok); press enter (ok); press win (ok); type \"you to . . .\" (ok); press enter (ok); press win (ok); type \"Google Chrome\" (ok); press enter (ok); press win (ok); type \"you to . . .\" (ok); press enter (ok)\nTurn 5 of 10. Reply with command lines only.", "elements": 0}
+{"t": 23.672, "type": "decision", "backend": "local", "ms": 7.0, "answers": [{"name": "step_done", "kind": "predicate", "probability": 0.5, "latency_ms": 0.007199996616691351, "backend": "local"}]}
+{"t": 24.734, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 24.938, "type": "decision", "backend": "local", "ms": 0.1, "answers": [{"name": "needs_replan", "kind": "predicate", "probability": 0.1, "latency_ms": 0.0034999975468963385, "backend": "local"}]}
+{"t": 25.031, "type": "turn_done", "turn": 5, "commands": 0, "text": "press", "prose": [], "ttft_ms": 1358.9999999967404, "input_tokens": null, "output_tokens": null}
+{"t": 25.938, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 28.484, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 28.75, "type": "interrupt", "reason": "user key_down"}
+{"t": 29.078, "type": "interrupt", "reason": "user key_down"}
+{"t": 30.125, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 30.313, "type": "interrupt", "reason": "user key_down"}
+{"t": 30.578, "type": "interrupt", "reason": "user key_down"}
+{"t": 31.828, "type": "interrupt", "reason": "user scroll"}
+{"t": 31.875, "type": "interrupt", "reason": "user scroll"}
+{"t": 31.922, "type": "interrupt", "reason": "user scroll"}
+{"t": 32.422, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 33.594, "type": "interrupt", "reason": "user scroll"}
+{"t": 33.609, "type": "interrupt", "reason": "user scroll"}
+{"t": 33.625, "type": "interrupt", "reason": "user scroll"}
+{"t": 33.656, "type": "interrupt", "reason": "user scroll"}
+{"t": 33.688, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.031, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.047, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.063, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.078, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.094, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.469, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.484, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.516, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.531, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.563, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.594, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.953, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.969, "type": "interrupt", "reason": "user scroll"}
+{"t": 34.984, "type": "interrupt", "reason": "user scroll"}
+{"t": 35.0, "type": "interrupt", "reason": "user scroll"}
+{"t": 35.016, "type": "interrupt", "reason": "user scroll"}
+{"t": 35.047, "type": "interrupt", "reason": "user scroll"}
+{"t": 36.578, "type": "interrupt", "reason": "user key_down"}
+{"t": 36.672, "type": "interrupt", "reason": "user key_down"}
+{"t": 37.047, "type": "interrupt", "reason": "user key_down"}
+{"t": 39.688, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 40.406, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 41.031, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 44.766, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 45.297, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 45.609, "type": "interrupt", "reason": "user key_down"}
+{"t": 45.875, "type": "interrupt", "reason": "user key_down"}
+{"t": 47.188, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 47.594, "type": "interrupt", "reason": "user mouse_down"}
+{"t": 47.797, "type": "interrupt", "reason": "user key_down"}
+{"t": 48.031, "type": "interrupt", "reason": "user key_down"}

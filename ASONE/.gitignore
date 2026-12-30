@@ -1,0 +1,31 @@
+# Secrets & Credentials (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+secrets/
+*token*.json
+*credentials*.json
+client_secret*.json
+
+# Python & Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Local Data, Logs, Models & Screenshots
+data/
+logs/
+outputs/
+models/
+screenshots/
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.safetensors
+*.gguf
+*.bin

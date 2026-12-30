@@ -1,0 +1,14 @@
+{
+  "name": "arzen-by-zenstro",
+  "version": "1.0.0",
+  "description": "Arzen by ZENSTRO — 100% Local All-in-One AI Assistant (Chat + Code + Local Files + SEO Tools)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "htmlparser2": "^10.1.0"
+  }
+}

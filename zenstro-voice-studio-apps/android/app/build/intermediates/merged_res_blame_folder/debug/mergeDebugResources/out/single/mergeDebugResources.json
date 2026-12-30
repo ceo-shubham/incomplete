@@ -1,0 +1,74 @@
+[
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/drawable_bg_input.xml.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/drawable/bg_input.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/layout_activity_main.xml.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/layout/activity_main.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/layout_item_history_clip.xml.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/layout/item_history_clip.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/drawable_ic_settings.xml.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/layout_item_script_line.xml.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/layout/item_script_line.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/drawable_bg_card.xml.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/drawable/bg_card.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/drawable_zenstro_logo.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/drawable/zenstro_logo.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/xml_file_paths.xml.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/xml/file_paths.xml"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "in.zenstro.voicestudio.app-debug-4:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "in.zenstro.voicestudio.app-main-6:/mipmap-xxhdpi/ic_launcher_round.png"
+    }
+]
