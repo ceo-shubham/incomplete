@@ -1,0 +1,65 @@
+# Skydive configuration for local laptop deployment (WSL2 Ubuntu + Docker)
+analyzer:
+  listen: 0.0.0.0:8082
+  auth:
+    api:
+      backend: noauth
+    cluster:
+      backend: noauth
+  flow:
+    backend: myelasticsearch
+  topology:
+    backend: myelasticsearch
+  startup:
+    capture_gremlin: "G.V().Has('Name', NE('lo'), 'Type', Within('device', 'bridge'))"
+    capture_type: "afpacket"
+
+agent:
+  listen: 0.0.0.0:8081
+  auth:
+    api:
+      backend: noauth
+    cluster:
+      backend: noauth
+  topology:
+    probes:
+      - docker
+      - socketinfo
+      - lldp
+    docker:
+      url: unix:///var/run/skydive-docker/docker.sock
+      netns:
+        run_path: /var/run/docker/netns
+    netns:
+      run_path: /host/run
+
+storage:
+  myelasticsearch:
+    driver: elasticsearch
+    hosts:
+      - http://elasticsearch:9200
+    disable_sniffing: true
+    use_flattened: true
+    bulk_maxdelay: 2
+
+etcd:
+  embedded: true
+  listen: 0.0.0.0:12379
+  data_dir: /var/lib/skydive/etcd
+  servers:
+    - http://127.0.0.1:12379
+
+flow:
+  protocol: websocket
+  expire: 600
+  update: 15
+  default_layer_key_mode: L2
+
+ui:
+  theme: dark
+  topology:
+    favorites:
+      containers: "G.V().Has('Type', 'container')"
+      interfaces: "G.V().Has('Type', Within('device', 'veth', 'bridge'))"
+      namespaces: "G.V().Has('Type', 'netns').OutE().BothV()"
+      layer2: "G.E().Has('RelationType', 'layer2')"

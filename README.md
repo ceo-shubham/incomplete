@@ -3,6 +3,9 @@
 Archive of work-in-progress / incomplete projects, organized into separate folders:
 
 - `skydive/`
+- `skydive-voice-agent/`
+- `skydive-launchers/`
+- `skydive-local/`
 - `opendot-main/`
 - `arzen/`
 - `zenstro-voice-studio/`
